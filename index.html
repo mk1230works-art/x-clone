@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimpleX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 認証画面 -->
+    <div id="auth-section">
+      <div class="auth-container">
+        <h1>SimpleX</h1>
+        <div class="tabs">
+          <button class="tab active" data-tab="login">ログイン</button>
+          <button class="tab" data-tab="signup">新規登録</button>
+        </div>
+        <form id="auth-form">
+          <input type="email" id="email" placeholder="メールアドレス" required>
+          <input type="password" id="password" placeholder="パスワード（6文字以上）" required minlength="6">
+          <button type="submit" id="auth-btn">ログイン</button>
+        </form>
+        <p id="auth-error" class="error"></p>
+      </div>
+    </div>
+
+    <!-- メイン画面（ログイン後） -->
+    <div id="main-section" class="hidden">
+      <header>
+        <span>SimpleX</span>
+        <div class="user-info">
+          <span id="user-email"></span>
+          <button id="logout-btn">ログアウト</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="post-form">
+          <textarea id="post-content" placeholder="いま何してる？" maxlength="280"></textarea>
+          <div class="post-footer">
+            <span id="char-count">0 / 280</span>
+            <button id="post-btn">投稿</button>
+          </div>
+          <p id="post-error" class="error"></p>
+        </div>
+
+        <div id="timeline"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
